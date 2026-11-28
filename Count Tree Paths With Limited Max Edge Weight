@@ -1,0 +1,81 @@
+class Solution {
+  public:
+    struct DSU {
+        vector<int> parent;  
+        vector<int> size;
+        int totalPaths;
+        
+        DSU(int n) {
+            parent.resize(n + 1);
+            size.resize(n + 1);
+            totalPaths = 0;
+            
+            for(int i = 0; i <= n; i++) {
+                parent[i] = i;
+                size[i] = 1;
+            }
+        }
+        
+        int find(int i) {
+            if(parent[i] == i)
+                return i;
+            
+            return parent[i] = find(parent[i]);
+        }
+        
+        void Union(int i, int j) {
+            int parI = find(i);
+            int parJ = find(j);
+            
+            if(parI != parJ) {
+                // distinct paths from tree
+                totalPaths += (size[parI] * size[parJ]);
+                
+                if(size[parI] < size[parJ]) {
+                    swap(parI, parJ);
+                }
+                
+                parent[parJ] = parI;
+                size[parI] += size[parJ];
+            }
+        }
+    };
+    
+    vector<int> maximumWeight(int n, vector<vector<int>> edges, vector<int>& queries) {
+        // code here
+        int q = queries.size();
+        
+        vector<pair<int, int>> sortedQueries; // {query[i], i}
+        for(int i = 0; i < q; i++) {
+            sortedQueries.push_back(make_pair(queries[i], i));
+        }
+        
+        // sort edges by ascending weights
+        sort(edges.begin(), edges.end(), [&](vector<int> a, vector<int> b) {
+            return a[2] < b[2];
+        });
+        
+        // sort queries by ascending values
+        sort(sortedQueries.begin(), sortedQueries.end());
+        
+        DSU dsu(n);
+        int j = 0;
+        int m = edges.size();
+        
+        vector<int> result(q);
+        
+        for(int i = 0; i < q; i++) {
+            int val = sortedQueries[i].first;
+            int idx = sortedQueries[i].second;
+            
+            while(j < m && edges[j][2] <= val) {
+                dsu.Union(edges[j][0], edges[j][1]);
+                j++;
+            }
+            
+            result[idx] = dsu.totalPaths;
+        }
+        
+        return result;
+    }
+};
