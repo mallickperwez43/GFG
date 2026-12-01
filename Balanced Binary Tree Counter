@@ -1,0 +1,26 @@
+class Solution {
+  public:
+    int M = 1e9 + 7;
+    typedef long long ll;
+    
+    int countBT(int h) {
+        // code here
+        if(h == 1)
+            return 1; // single node
+        ll prev2 = 1; // start with empty
+        ll prev1 = 1; // single node
+        
+        ll result = 0;
+        
+        for(int i = 2; i <= h; i++) {
+            ll curr = ((prev1 * prev1) % M + (2 * prev1 * prev2 % M)) % M;
+            //       = both nodes              one node left or rigth and other empty
+            result = curr;
+            
+            prev2 = prev1;
+            prev1 = curr;
+        }
+        
+        return result;
+    }
+};
