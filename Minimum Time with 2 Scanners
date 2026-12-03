@@ -1,0 +1,28 @@
+class Solution {
+  public:
+    bool isPossible(int mid, int n, int s1, int s2) {
+        return ((mid / s1) + (mid / s2)) >= n;
+    }
+    
+    int minTime(int n, int s1, int s2) {
+        // code here
+        int l = 0;
+        int h = n * max(s1, s2);
+        
+        int result = h;
+        
+        while(l <= h) {
+            int mid = l + (h - l) / 2;
+            
+            if(isPossible(mid, n, s1, s2)) {
+                result = mid;
+                h = mid - 1;
+            }
+            else {
+                l = mid + 1;
+            }
+        }
+        
+        return result;
+    }
+};
