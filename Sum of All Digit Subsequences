@@ -1,0 +1,32 @@
+class Solution {
+  public:
+    typedef long long ll;
+    
+    ll M = 1e9 + 7;
+    
+    int subsequenceSum(string &s) {
+        // code here
+        ll n = s.length();
+        
+        ll digitSum = 0;
+        for(char& ch : s) {
+            digitSum = (digitSum + (ch - '0')) % M;
+        }
+        
+        ll ways = 1;
+        ll base = 2;
+        ll expo = n - 1;
+        
+        while(expo > 0) {
+            if(expo & 1) {
+                ways = (ways * base) % M;
+            }
+            
+            base = (base * base) % M;
+            
+            expo >>= 1; // expo /= 2;
+        }
+        
+        return (digitSum * ways) % M;
+    }
+};
