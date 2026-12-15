@@ -1,0 +1,28 @@
+class Solution {
+  public:
+    int smallestSubWithSum(vector<int>& arr, int x) {
+        // code here
+        int n = arr.size();
+        
+        int i = 0;
+        int j = 0;
+        
+        int result = n + 1;
+        
+        long long sum = 0;
+        
+        while(j < n) {
+            sum += arr[j];
+            
+            while(i <= j && sum > x) {
+                result = min(result, j - i + 1);
+                sum -= arr[i];
+                i++;
+            }
+            
+            j++;
+        }
+        
+        return (result == n + 1 ?  0 : result);
+    }
+};
