@@ -1,0 +1,30 @@
+class Solution {
+  public:
+    int longestSubarrayDivK(vector<int>& arr, int k) {
+        // code here
+        int n = arr.size();
+        
+        unordered_map<int, int> mp; // remainder ---> idx
+        
+        long long sum = 0;
+        
+        int result = 0;
+        
+        mp[0] = -1;
+        
+        for(int i = 0; i < n; i++) {
+            sum += arr[i];
+            
+            int remain = ((sum % k) + k) % k; // normalize for negative ones too
+            
+            if(mp.count(remain)) {
+                result = max(result, i - mp[remain]);
+            }
+            else {
+                mp[remain] = i;
+            }
+        }
+        
+        return result;
+    }
+};
