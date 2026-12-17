@@ -1,0 +1,50 @@
+// Reverse Simulation
+
+class Solution {
+  public:
+    char posInfinite(string &s, int pos) {
+        // code here
+        
+        // Step 1 : Form the string length instead of the string formation/creation
+        int len = s.length();
+        int i = 1;
+        
+        while(len < pos) {
+            len = 2 * len + i;
+            i++;
+        }
+        
+        i--; // get back to prev iteration
+        
+        // Step 2 : Reverse simulate the process to map eqvivalent char in the string s
+        while(pos > s.length()) {
+            int old = (len - i) / 2; // newlen = 2 * oldlen + i
+            
+            // find which part of the string does pos lies
+            
+            // section 1 : original string
+            if(pos <= old) {
+                len = old;
+            }
+            
+            // section 2 : middle i's '$'
+            else if(pos <= old + i) {
+                return '$';
+            }
+            
+            // section 3 : reverse part of original string
+            else {
+                // old1 + i + old2 , old1 == old2 just that old1 is string s len and old2 is rev(string s)
+                // pos lies in old2 somewhere
+                // reversePos = pos - old1 - i
+                int reversePos = pos - old - i;
+                pos = old - reversePos + 1; // palindrome -> xth char of s = (n - x)th char of rev(s)
+                len = old;
+            }
+            
+            i--;
+        }
+        
+        return s[pos - 1]; // indexing was given 1 based
+    }
+};
