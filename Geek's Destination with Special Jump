@@ -1,0 +1,59 @@
+class Solution {
+  public:
+  
+    typedef long long ll;
+    
+    ll M = 1e9 + 7;
+    
+    int minTime(int a, int b, int d, int l, int r) {
+        // code here
+        ll total = 0;
+        
+        // normal
+        ll p = a - b; // 1 front and back distance
+        ll k = ((d - a - 1) + p) / p; // rounds or cycles count
+        ll normalTime = a + (1LL * k * (a + b)); // a -> first , k * (a + b) cycle per time
+        
+        ll left  = d - r;
+        ll right = d - l;
+        
+        ll mini = min(right, (ll)a); // either a forward or rt
+        
+        if(left <= mini) {
+            ll n = mini - left + 1; // number of j's whos value <= a -> direct path
+            total += (n * (n + 1)) / 2 + (n * left);
+            left = mini + 1; // no j moved to j > a
+        }
+        
+        for(int rem = 0; rem < p; rem++) {
+            ll first = left + rem; // first j > a
+            
+            if(first > right) 
+                return total;
+            
+            // how many in range from first till right
+            ll n = (right - first) / p + 1;
+            
+            // net movements count
+            ll c = ((first - a - 1) + p) / p;
+            
+            // time to reach first
+            //             normal time           reached ahead so no need   + 1 special jump
+            ll base = a + (1LL * c * (a + b)) - (a + c * p - first) + 1;
+            
+            ll delta = a + b; // net time in one front and back
+            
+            ll take = 0; // take a jump from T(x) -----> T(x + i*delta(a + b))
+            
+            if(base < normalTime) {
+                take = min(n, (normalTime - base - 1) / delta + 1); // normal jumps or cycle to reach x -> + 1 speacial
+            }
+            
+            total = (total + (take * (2 * base + (take - 1) * delta)) / 2) % M; // jump taken
+            
+            total = (total + (n - take) * normalTime) % M; // jump for remaining
+        }
+        
+        return total % M;
+    }
+};
