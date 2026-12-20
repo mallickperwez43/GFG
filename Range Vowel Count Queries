@@ -1,0 +1,36 @@
+class Solution {
+  public:
+    vector<int> countVowels(string &s, vector<vector<int>> &queries) {
+        // code here
+        int n = s.length();
+        
+        vector<int> cumVowelCnt(n, 0);
+        int vowelCnt = 0;
+        
+        auto isVowel = [&](char ch) {
+            return (ch =='a' || ch =='e' || ch =='i' || ch =='o' || ch =='u');
+        };
+        
+        for(int i = 0; i < n; i++) {
+            char ch = s[i];
+            if(isVowel(ch)) {
+                vowelCnt++;
+            }
+            
+            cumVowelCnt[i] = vowelCnt;
+        }
+        
+        vector<int> result;
+        
+        for(auto& q : queries) {
+            int l = q[0];
+            int r = q[1];
+            
+            int ans = cumVowelCnt[r] - (l > 0 ? cumVowelCnt[l - 1] : 0);
+            
+            result.push_back(ans);
+        }
+        
+        return result;
+    }
+};
