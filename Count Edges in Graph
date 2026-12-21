@@ -1,0 +1,13 @@
+class Solution {
+  public:
+    int countEdges(vector<vector<int>> &adj) {
+        // code here
+        int total = 0;
+        
+        for(auto& edges : adj) {
+            total += edges.size();
+        }
+        
+        return total / 2;
+    }
+};
