@@ -1,0 +1,32 @@
+class Solution {
+  public:
+    bool checkPath(vector<vector<int>> &adj, int u, int v) {
+        // code here
+        int n = adj.size();
+        // u -> src
+        // v -> dest
+        
+        vector<bool> visited(n ,false);
+        
+        queue<int> que;
+        que.push(u);
+        visited[u] = true;
+        
+        while(!que.empty()) {
+            int curr = que.front();
+            que.pop();
+            
+            if(curr == v) 
+                return true;
+            
+            for(int& ngbr : adj[curr]) {
+                if(!visited[ngbr]) {
+                    visited[ngbr] = true;
+                    que.push(ngbr);
+                }
+            }
+        }
+        
+        return false;
+    }
+};
