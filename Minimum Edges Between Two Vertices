@@ -1,0 +1,33 @@
+class Solution {
+  public:
+    int minEdges(vector<vector<int>> &adj, int u, int v) {
+        // code here
+        if(u == v)
+            return 0;
+        
+        int n = adj.size();
+        
+        vector<int> dist(n, -1); // -1 means unvisited
+        queue<int> que;
+        
+        que.push(u);
+        dist[u] = 0;
+        
+        while(!que.empty()) {
+            int curr = que.front();
+            que.pop();
+            
+            for(int& ngbr : adj[curr]) {
+                if(dist[ngbr] != -1)
+                    continue;
+                
+                dist[ngbr] = dist[curr] + 1;
+                if(ngbr == v) 
+                    return dist[ngbr];
+                que.push(ngbr);
+            }
+        }
+        
+        return -1; // no edges (never reached v)
+    }
+};
