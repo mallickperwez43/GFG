@@ -1,0 +1,29 @@
+class Solution {
+  public:
+    int M = 1e9 + 7;
+    int solve(vector<vector<int>> &adj, int u, int v, vector<int>& dp) {
+        if(u == v) {
+            return 1;
+        }
+        
+        if(dp[u] != -1) {
+            return dp[u];
+        }
+        
+        int ways = 0;
+        
+        for(int& ngbr : adj[u]) {
+            ways = (ways + solve(adj, ngbr, v, dp)) % M;
+        }
+        
+        return dp[u] = ways;
+    }
+    int countPaths(vector<vector<int>> &adj, int u, int v) {
+        // code here
+        int n = adj.size();
+        
+        vector<int> dp(n, -1);
+        
+        return solve(adj, u, v, dp);
+    }
+};
