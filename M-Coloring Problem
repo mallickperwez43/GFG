@@ -1,0 +1,41 @@
+class Solution {
+  public:
+    int n;
+    
+    bool isSafe(int node, int c, vector<int>& color, vector<vector<int>> &adj) {
+        for(int& ngbr : adj[node]) {
+            if(color[ngbr] == c) 
+                return false;;
+        }
+        
+        return true;
+    }
+    
+    bool solve(int node, int m, vector<int>& color, vector<vector<int>> &adj) {
+        if(node == n) 
+            return true;
+        
+        for(int c = 1; c <= m; c++) {
+            if(isSafe(node, c, color, adj)) {
+                // DO
+                color[node] = c;
+                // EXPLORE
+                if(solve(node + 1, m, color, adj))
+                    return true;
+                // UNDO
+                color[node] = 0;
+            }
+        }
+        
+        return false;
+    }
+    
+    bool graphColoring(vector<vector<int>> &adj, int m) {
+        // code here
+        n = adj.size();
+        
+        vector<int> color(n, 0); // 0 not painted yet
+        
+        return solve(0, m, color, adj);
+    }
+};
