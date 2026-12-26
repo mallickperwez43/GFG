@@ -90,3 +90,45 @@ class Solution {
         return nodesCnt == V ? false : true;
     }
 };
+
+
+// dfs -> inRecursion / bfs -> Topological sort
+
+class Solution {
+  public:
+    bool isCycleDFS(int u, vector<vector<int>>& adj, vector<bool>& visited, vector<bool>& inRecursion) {
+        visited[u] = true;
+        inRecursion[u] = true;
+        
+        for(int& v : adj[u]) {
+            if(!visited[v]) {
+                if(isCycleDFS(v, adj, visited, inRecursion)) {
+                    return true;
+                }
+            }
+            else if(inRecursion[v]) {
+                return true;
+            }
+        }
+        
+        inRecursion[u] = false;
+        return false;
+    }
+    
+    bool isCyclic(vector<vector<int>>& adj) {
+        // code here
+        int n = adj.size();
+        vector<bool> visited(n, false);
+        vector<bool> inRecursion(n, false);
+        
+        for(int i = 0; i < n; i++) {
+            if(!visited[i]) {
+                if(isCycleDFS(i, adj, visited, inRecursion)) {
+                    return true;
+                }
+            }
+        }
+        
+        return false;
+    }
+};
