@@ -1,0 +1,70 @@
+class Solution {
+  public:
+    void dfsFill(int u, vector<vector<int>>& adj, vector<bool>& visited, stack<int>& st) {
+        visited[u] = true;
+        
+        // put children in stack first
+        for(int& v : adj[u]) {
+            if(!visited[v]) {
+                dfsFill(v, adj, visited, st);
+            }
+        }
+        
+        // then push parent
+        st.push(u);
+    }
+    
+    void dfsTraversal(int u, vector<vector<int>>& adjReversed, vector<bool>& visited) {
+        visited[u] = true;
+        
+        for(int& v : adjReversed[u]) {
+            if(!visited[v]) {
+                dfsTraversal(v, adjReversed, visited);
+            }
+        }
+        
+    }
+    
+    int countSCC(vector<vector<int>>& adj) {
+        // code here
+        int n = adj.size();
+        
+        // Step 1 : Store order of dfs in stack
+        // Topo sort order
+        stack<int> st;
+        vector<bool> visited(n, false);
+        
+        for(int i = 0; i < n; i++) {
+            if(!visited[i]) {
+                dfsFill(i, adj, visited, st);
+            }
+        }
+        
+        // Step 2 : Make a reversed graph
+        vector<vector<int>> adjReversed(n);
+        for(int u = 0; u < n; u++) {
+            for(int& v : adj[u]) {
+                // u --> v
+                // we need v --> u
+                adjReversed[v].push_back(u);
+            }
+        }
+        
+        // Step 3 : Call dfs based on stack order
+        int countSCC = 0;
+        visited = vector<bool>(n, false);
+        
+        while(!st.empty()) {
+            int node = st.top();
+            st.pop();
+            
+            
+            if(!visited[node]) {
+                dfsTraversal(node, adjReversed, visited);
+                countSCC++;
+            }
+        }
+        
+        return countSCC;
+    }
+};
