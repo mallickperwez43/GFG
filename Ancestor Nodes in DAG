@@ -1,0 +1,56 @@
+class Solution {
+  public:
+    vector<vector<int>> findAncestors(vector<vector<int>> &adj) {
+        // Code here
+        int n = adj.size();
+        
+        // Step 1 : Get indegree of all nodes 
+        vector<int> indegree(n, 0);
+        
+        for(int u = 0; u < n; u++) {
+            for(int& v : adj[u]) {
+                indegree[v]++;
+            }
+        }
+        
+        // Step 2 : Push all 0 indegree nodes in queue
+        queue<int> que;
+        
+        for(int i = 0; i < n; i++) {
+            if(indegree[i] == 0)
+                que.push(i);
+        }
+        
+        // Step 3 : Perform topological sort and 
+        //           u --> v so all anscestors of u plus u itself is ancestor of v 
+        vector<set<int>> ancestorSet(n);
+        
+        while(!que.empty()) {
+            int u = que.front();
+            que.pop();
+            
+            for(int& v : adj[u]) {
+                // u ---> v direct edge so u is direct anscestor
+                ancestorSet[v].insert(u);
+                
+                // ...... u -----> v every anscestor to u is also ancestor to v
+                ancestorSet[v].insert(ancestorSet[u].begin(), ancestorSet[u].end());
+                
+                // processed the edge u ---> v
+                indegree[v]--;
+                if(indegree[v] == 0)
+                    que.push(v);
+            }
+        }
+        
+        // Step 4 : Form result of ansestors from the DS in step 3
+        
+        vector<vector<int>> result(n);
+        
+        for(int i = 0; i < n; i++) {
+            result[i] = vector<int>(ancestorSet[i].begin(), ancestorSet[i].end());
+        }
+        
+        return result;
+    }
+};
