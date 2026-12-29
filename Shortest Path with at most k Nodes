@@ -1,0 +1,42 @@
+class Solution {
+  public:
+    int findCheapestCost(int V, vector<vector<int>>& edges, int src, int dst, int k) {
+        // code here
+        vector<vector<pair<int, int>>> adj(V); // u ----> v with cost c so adj[u] = {v, c}
+        for (auto& edge : edges) {
+            int u  = edge[0];
+            int v  = edge[1];
+            int c  = edge[2];
+            
+            adj[u].push_back(make_pair(v, c));
+        }
+        
+        vector<int> dist(V, 1e9);
+        dist[src] = 0;
+        
+        queue<pair<int, int>> que; // {node, cost}
+        que.push(make_pair(src, 0));
+        
+        int stops = 0;
+        
+        while(!que.empty() && stops <= k) {
+            int n = que.size();
+            
+            while(n--) {
+                auto[u, c] = que.front();
+                que.pop();
+                
+                for(auto& [v, vc] : adj[u]) {
+                    if(c + vc < dist[v]) {
+                        dist[v] = c + vc;
+                        que.push(make_pair(v, dist[v]));
+                    }
+                }
+            }
+            
+            stops++;
+        }
+        
+        return dist[dst] == 1e9 ? -1 : dist[dst];
+    }
+};
