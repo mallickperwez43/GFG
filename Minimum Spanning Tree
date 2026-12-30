@@ -1,0 +1,38 @@
+class Solution {
+  public:
+    typedef pair<int, int> P;
+    int primMST(vector<vector<vector<int>>> &adj) {
+        // code here
+        int n = adj.size();
+        
+        priority_queue<P, vector<P>, greater<P>> pq; // {wt, node}
+        pq.push(make_pair(0, 0));
+        
+        vector<bool> inMST(n, false);
+        
+        int sum = 0;
+        
+        while(!pq.empty()) {
+            
+            auto [wt, node] = pq.top();
+            pq.pop();
+            
+            if(inMST[node])
+                continue;
+            
+            inMST[node] = true;
+            sum += wt;
+            
+            for(auto& temp : adj[node]) {
+                int ngbr   = temp[0];
+                int ngbrWt = temp[1];
+                
+                if(!inMST[ngbr]) {
+                    pq.push(make_pair(ngbrWt, ngbr));
+                }
+            }
+        }
+        
+        return sum;
+    }
+};
