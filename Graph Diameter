@@ -54,3 +54,58 @@ class Solution {
         return dia;
     }
 };
+
+
+// BFS
+
+class Solution {
+  public:
+    pair<int, int> bfs(int startNode, int n, vector<vector<int>>& adj) {
+        vector<bool> visited(n, false);
+        queue<int> que;
+        
+        que.push(startNode);
+        visited[startNode] = true;
+        
+        int farthestNode = startNode;
+        int distance = -1;
+        
+        while(!que.empty()) {
+            int sz = que.size();
+            distance++;
+            
+            while(sz--) {
+                int curr = que.front();
+                que.pop();
+                
+                farthestNode = curr;
+                
+                for(int& ngbr : adj[curr]) {
+                    if(!visited[ngbr]) {
+                        visited[ngbr] = true;
+                        que.push(ngbr);
+                    }
+                }
+            }
+        }
+        
+        return {farthestNode, distance};
+    }
+    
+    int diameter(vector<vector<int>>& adj) {
+        // Code here
+        int n = adj.size();
+        
+        if(n <= 1)
+            return 0;
+        
+        
+        // Step 1 : from a node 0 get a farthest node from it and it would be one end of the diameter
+        auto [oneEndNode, length] = bfs(0, n, adj);
+        
+        // Step 2 : the farthest node from this one end would be the other end of diameter
+        auto [otherEndNode, diameterLength] = bfs(oneEndNode, n, adj);
+        
+        return diameterLength;
+    }
+};
